@@ -1,0 +1,20 @@
+name: Build unsigned iOS IPA
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract iOS source
+        run: unzip -q simplecalc-ios-source.zip -d .
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Build unsigned IPA
+        run: chmod +x build-ipa.sh && ./build-ipa.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SimpleCalc-unsigned-ipa
+          path: build/ipa/SimpleCalc-unsigned.ipa
