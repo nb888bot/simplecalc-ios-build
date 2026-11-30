@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Extract iOS source
-        run: unzip -q simplecalc-ios-source.zip -d .
+        run: unzip -oq simplecalc-ios-source.zip -d .
       - name: Install XcodeGen
         run: brew install xcodegen
       - name: Build unsigned IPA
