@@ -17,8 +17,18 @@ jobs:
       - name: Install XcodeGen
         run: brew install xcodegen
       - name: Build unsigned IPA
-        run: chmod +x build-ipa.sh && ./build-ipa.sh
+        shell: bash
+        run: |
+          set -o pipefail
+          chmod +x build-ipa.sh
+          ./build-ipa.sh 2>&1 | tee build.log
       - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: build-log
+          path: build.log
+      - uses: actions/upload-artifact@v4
+        if: success()
         with:
           name: SimpleCalc-unsigned-ipa
           path: build/ipa/SimpleCalc-unsigned.ipa
